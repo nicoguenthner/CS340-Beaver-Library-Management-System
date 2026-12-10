@@ -20,11 +20,11 @@ The six tables are Books, Authors, Customers, Copies, Checkouts, and BookAuthors
 
 ### Entity-Relationship Diagram
 
-![Entity-relationship diagram](docs/erd.png)
+![Entity-relationship diagram](erd.png)
 
 ### Relational Schema
 
-![MySQL schema diagram](docs/schema.png)
+![MySQL schema diagram](schema.png)
 
 ## Repository Structure
 

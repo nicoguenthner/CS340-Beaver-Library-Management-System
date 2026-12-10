@@ -1,0 +1,470 @@
+Beaver Library Management System
+CS340 - Project Step 5 FINAL
+Team 33
+
+Enter your MySQL password: 
+
+Successfully connected to the database.
+
+1. Run complete demonstration (resets sample data)
+2. Display all checkouts
+3. Display outstanding checkouts
+4. RESET database (replaces all existing project data)
+5. Exit
+Select an option: 1
+
+=======================================================
+Testing Database RESET
+=======================================================
+
+Calling sp_reset_library...
+RESET procedure executed successfully.
+
+=======================================================
+Verifying Original Sample Data
+=======================================================
+Books: 7 records (expected 7) - PASS
+Authors: 7 records (expected 7) - PASS
+Customers: 5 records (expected 5) - PASS
+Copies: 5 records (expected 5) - PASS
+Checkouts: 5 records (expected 5) - PASS
+BookAuthors: 8 records (expected 8) - PASS
+
+=======================================================
+READ Operation - Books
+=======================================================
+{'BookID': 1, 'Title': 'Hamlet', 'Genre': 'Tragedy', 'ISBN': '9780743477123'}
+{'BookID': 2, 'Title': 'The Shining', 'Genre': 'Horror', 'ISBN': '9780307743657'}
+{'BookID': 3, 'Title': '1984', 'Genre': 'Dystopian Fiction', 'ISBN': '9780451524935'}
+{'BookID': 4, 'Title': 'Pride and Prejudice', 'Genre': 'Romance', 'ISBN': '9780141439518'}
+{'BookID': 5, 'Title': 'The Promise', 'Genre': 'Romance', 'ISBN': None}
+{'BookID': 6, 'Title': 'Good Omens', 'Genre': 'Fantasy', 'ISBN': None}
+{'BookID': 7, 'Title': 'Misery', 'Genre': 'Horror', 'ISBN': None}
+
+=======================================================
+READ Operation - Authors
+=======================================================
+{'AuthorID': 1, 'FirstName': 'William', 'LastName': 'Shakespeare'}
+{'AuthorID': 2, 'FirstName': 'Stephen', 'LastName': 'King'}
+{'AuthorID': 3, 'FirstName': 'George', 'LastName': 'Orwell'}
+{'AuthorID': 4, 'FirstName': 'Jane', 'LastName': 'Austen'}
+{'AuthorID': 5, 'FirstName': 'Danielle', 'LastName': 'Steel'}
+{'AuthorID': 6, 'FirstName': 'Neil', 'LastName': 'Gaiman'}
+{'AuthorID': 7, 'FirstName': 'Terry', 'LastName': 'Pratchett'}
+
+=======================================================
+READ Operation - Customers
+=======================================================
+{'CustomerID': 1, 'FirstName': 'Tristan', 'LastName': 'Shelby', 'Email': 'tristan.shelby@example.com', 'Phone': '5415550101'}
+{'CustomerID': 2, 'FirstName': 'Johnnie', 'LastName': 'Gilman', 'Email': 'johnnie.gilman@example.com', 'Phone': '5415550102'}
+{'CustomerID': 3, 'FirstName': 'Caden', 'LastName': 'Humphreys', 'Email': 'caden.humphreys@example.com', 'Phone': '5415550103'}
+{'CustomerID': 4, 'FirstName': 'James', 'LastName': 'Roth', 'Email': 'james.roth@example.com', 'Phone': '5415550104'}
+{'CustomerID': 5, 'FirstName': 'Greyson', 'LastName': 'Mcwhorter', 'Email': 'greyson.mcwhorter@example.com', 'Phone': '5415550105'}
+
+=======================================================
+READ Operation - Copies
+=======================================================
+{'CopyID': 1, 'BookID': 1, 'Condition': 'Good'}
+{'CopyID': 2, 'BookID': 2, 'Condition': 'New'}
+{'CopyID': 3, 'BookID': 3, 'Condition': 'Good'}
+{'CopyID': 4, 'BookID': 3, 'Condition': 'Fair'}
+{'CopyID': 5, 'BookID': 4, 'Condition': 'Good'}
+
+=======================================================
+READ Operation - Checkouts
+=======================================================
+{'CheckoutID': 1, 'CustomerID': 1, 'CopyID': 1, 'CheckoutDate': datetime.date(2026, 10, 1), 'DueDate': datetime.date(2026, 10, 15), 'ReturnDate': datetime.date(2026, 10, 14)}
+{'CheckoutID': 2, 'CustomerID': 2, 'CopyID': 2, 'CheckoutDate': datetime.date(2026, 10, 5), 'DueDate': datetime.date(2026, 10, 19), 'ReturnDate': datetime.date(2026, 10, 18)}
+{'CheckoutID': 3, 'CustomerID': 3, 'CopyID': 3, 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None}
+{'CheckoutID': 4, 'CustomerID': 4, 'CopyID': 4, 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None}
+{'CheckoutID': 5, 'CustomerID': 1, 'CopyID': 5, 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None}
+
+=======================================================
+READ Operation - BookAuthors
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+
+=======================================================
+Books with Authors (JOIN)
+=======================================================
+{'Title': '1984', 'FirstName': 'George', 'LastName': 'Orwell'}
+{'Title': 'Good Omens', 'FirstName': 'Neil', 'LastName': 'Gaiman'}
+{'Title': 'Good Omens', 'FirstName': 'Terry', 'LastName': 'Pratchett'}
+{'Title': 'Hamlet', 'FirstName': 'William', 'LastName': 'Shakespeare'}
+{'Title': 'Misery', 'FirstName': 'Stephen', 'LastName': 'King'}
+{'Title': 'Pride and Prejudice', 'FirstName': 'Jane', 'LastName': 'Austen'}
+{'Title': 'The Promise', 'FirstName': 'Danielle', 'LastName': 'Steel'}
+{'Title': 'The Shining', 'FirstName': 'Stephen', 'LastName': 'King'}
+
+=======================================================
+Step 5 Enhancement - Complete Checkout Report
+=======================================================
+{'CheckoutID': 1, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Hamlet', 'CheckoutDate': datetime.date(2026, 10, 1), 'DueDate': datetime.date(2026, 10, 15), 'ReturnDate': datetime.date(2026, 10, 14), 'ReturnStatus': 'Returned'}
+{'CheckoutID': 2, 'CustomerName': 'Johnnie Gilman', 'BookTitle': 'The Shining', 'CheckoutDate': datetime.date(2026, 10, 5), 'DueDate': datetime.date(2026, 10, 19), 'ReturnDate': datetime.date(2026, 10, 18), 'ReturnStatus': 'Returned'}
+{'CheckoutID': 3, 'CustomerName': 'Caden Humphreys', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 4, 'CustomerName': 'James Roth', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 5, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Pride and Prejudice', 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+
+=======================================================
+Step 5 Enhancement - Outstanding Checkout Report
+=======================================================
+{'CheckoutID': 3, 'CustomerName': 'Caden Humphreys', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 4, 'CustomerName': 'James Roth', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 5, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Pride and Prejudice', 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+Checkout report counts, filtering, return status and sorting: PASS
+
+=======================================================
+Testing BookAuthors CREATE, UPDATE, DELETE
+=======================================================
+
+=======================================================
+BookAuthors Before Changes
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+
+CREATE: Adding BookID 5 with AuthorID 1
+Created BookAuthorID: 9
+
+=======================================================
+BookAuthors After CREATE
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+{'BookAuthorID': 9, 'BookID': 5, 'AuthorID': 1}
+
+UPDATE: Changing AuthorID from 1 to 2
+Rows updated: 1
+
+=======================================================
+BookAuthors After UPDATE
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+{'BookAuthorID': 9, 'BookID': 5, 'AuthorID': 2}
+
+DELETE: Removing the temporary relationship
+Rows deleted: 1
+
+=======================================================
+BookAuthors After DELETE
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+
+=======================================================
+Testing Final Database RESET
+=======================================================
+
+CREATE: Adding temporary relationship before RESET
+Temporary BookAuthorID: 10
+BookAuthors count before RESET: 9
+
+Calling RESET again...
+BookAuthors count after RESET: 8
+
+=======================================================
+Verifying Original Sample Data
+=======================================================
+Books: 7 records (expected 7) - PASS
+Authors: 7 records (expected 7) - PASS
+Customers: 5 records (expected 5) - PASS
+Copies: 5 records (expected 5) - PASS
+Checkouts: 5 records (expected 5) - PASS
+BookAuthors: 8 records (expected 8) - PASS
+RESET record-by-record comparison: PASS
+
+=======================================================
+All database operations completed successfully.
+=======================================================
+
+1. Run complete demonstration (resets sample data)
+2. Display all checkouts
+3. Display outstanding checkouts
+4. RESET database (replaces all existing project data)
+5. Exit
+Select an option: 2
+
+=======================================================
+Complete Checkout Report
+=======================================================
+{'CheckoutID': 1, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Hamlet', 'CheckoutDate': datetime.date(2026, 10, 1), 'DueDate': datetime.date(2026, 10, 15), 'ReturnDate': datetime.date(2026, 10, 14), 'ReturnStatus': 'Returned'}
+{'CheckoutID': 2, 'CustomerName': 'Johnnie Gilman', 'BookTitle': 'The Shining', 'CheckoutDate': datetime.date(2026, 10, 5), 'DueDate': datetime.date(2026, 10, 19), 'ReturnDate': datetime.date(2026, 10, 18), 'ReturnStatus': 'Returned'}
+{'CheckoutID': 3, 'CustomerName': 'Caden Humphreys', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 4, 'CustomerName': 'James Roth', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 5, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Pride and Prejudice', 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+
+1. Run complete demonstration (resets sample data)
+2. Display all checkouts
+3. Display outstanding checkouts
+4. RESET database (replaces all existing project data)
+5. Exit
+Select an option: 3
+
+=======================================================
+Outstanding Checkout Report
+=======================================================
+{'CheckoutID': 3, 'CustomerName': 'Caden Humphreys', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 4, 'CustomerName': 'James Roth', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 5, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Pride and Prejudice', 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+
+1. Run complete demonstration (resets sample data)
+2. Display all checkouts
+3. Display outstanding checkouts
+4. RESET database (replaces all existing project data)
+5. Exit
+Select an option: 4
+
+=======================================================
+Verifying Original Sample Data
+=======================================================
+Books: 7 records (expected 7) - PASS
+Authors: 7 records (expected 7) - PASS
+Customers: 5 records (expected 5) - PASS
+Copies: 5 records (expected 5) - PASS
+Checkouts: 5 records (expected 5) - PASS
+BookAuthors: 8 records (expected 8) - PASS
+RESET procedure executed successfully.
+
+1. Run complete demonstration (resets sample data)
+2. Display all checkouts
+3. Display outstanding checkouts
+4. RESET database (replaces all existing project data)
+5. Exit
+Select an option: 1
+
+=======================================================
+Testing Database RESET
+=======================================================
+
+Calling sp_reset_library...
+RESET procedure executed successfully.
+
+=======================================================
+Verifying Original Sample Data
+=======================================================
+Books: 7 records (expected 7) - PASS
+Authors: 7 records (expected 7) - PASS
+Customers: 5 records (expected 5) - PASS
+Copies: 5 records (expected 5) - PASS
+Checkouts: 5 records (expected 5) - PASS
+BookAuthors: 8 records (expected 8) - PASS
+
+=======================================================
+READ Operation - Books
+=======================================================
+{'BookID': 1, 'Title': 'Hamlet', 'Genre': 'Tragedy', 'ISBN': '9780743477123'}
+{'BookID': 2, 'Title': 'The Shining', 'Genre': 'Horror', 'ISBN': '9780307743657'}
+{'BookID': 3, 'Title': '1984', 'Genre': 'Dystopian Fiction', 'ISBN': '9780451524935'}
+{'BookID': 4, 'Title': 'Pride and Prejudice', 'Genre': 'Romance', 'ISBN': '9780141439518'}
+{'BookID': 5, 'Title': 'The Promise', 'Genre': 'Romance', 'ISBN': None}
+{'BookID': 6, 'Title': 'Good Omens', 'Genre': 'Fantasy', 'ISBN': None}
+{'BookID': 7, 'Title': 'Misery', 'Genre': 'Horror', 'ISBN': None}
+
+=======================================================
+READ Operation - Authors
+=======================================================
+{'AuthorID': 1, 'FirstName': 'William', 'LastName': 'Shakespeare'}
+{'AuthorID': 2, 'FirstName': 'Stephen', 'LastName': 'King'}
+{'AuthorID': 3, 'FirstName': 'George', 'LastName': 'Orwell'}
+{'AuthorID': 4, 'FirstName': 'Jane', 'LastName': 'Austen'}
+{'AuthorID': 5, 'FirstName': 'Danielle', 'LastName': 'Steel'}
+{'AuthorID': 6, 'FirstName': 'Neil', 'LastName': 'Gaiman'}
+{'AuthorID': 7, 'FirstName': 'Terry', 'LastName': 'Pratchett'}
+
+=======================================================
+READ Operation - Customers
+=======================================================
+{'CustomerID': 1, 'FirstName': 'Tristan', 'LastName': 'Shelby', 'Email': 'tristan.shelby@example.com', 'Phone': '5415550101'}
+{'CustomerID': 2, 'FirstName': 'Johnnie', 'LastName': 'Gilman', 'Email': 'johnnie.gilman@example.com', 'Phone': '5415550102'}
+{'CustomerID': 3, 'FirstName': 'Caden', 'LastName': 'Humphreys', 'Email': 'caden.humphreys@example.com', 'Phone': '5415550103'}
+{'CustomerID': 4, 'FirstName': 'James', 'LastName': 'Roth', 'Email': 'james.roth@example.com', 'Phone': '5415550104'}
+{'CustomerID': 5, 'FirstName': 'Greyson', 'LastName': 'Mcwhorter', 'Email': 'greyson.mcwhorter@example.com', 'Phone': '5415550105'}
+
+=======================================================
+READ Operation - Copies
+=======================================================
+{'CopyID': 1, 'BookID': 1, 'Condition': 'Good'}
+{'CopyID': 2, 'BookID': 2, 'Condition': 'New'}
+{'CopyID': 3, 'BookID': 3, 'Condition': 'Good'}
+{'CopyID': 4, 'BookID': 3, 'Condition': 'Fair'}
+{'CopyID': 5, 'BookID': 4, 'Condition': 'Good'}
+
+=======================================================
+READ Operation - Checkouts
+=======================================================
+{'CheckoutID': 1, 'CustomerID': 1, 'CopyID': 1, 'CheckoutDate': datetime.date(2026, 10, 1), 'DueDate': datetime.date(2026, 10, 15), 'ReturnDate': datetime.date(2026, 10, 14)}
+{'CheckoutID': 2, 'CustomerID': 2, 'CopyID': 2, 'CheckoutDate': datetime.date(2026, 10, 5), 'DueDate': datetime.date(2026, 10, 19), 'ReturnDate': datetime.date(2026, 10, 18)}
+{'CheckoutID': 3, 'CustomerID': 3, 'CopyID': 3, 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None}
+{'CheckoutID': 4, 'CustomerID': 4, 'CopyID': 4, 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None}
+{'CheckoutID': 5, 'CustomerID': 1, 'CopyID': 5, 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None}
+
+=======================================================
+READ Operation - BookAuthors
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+
+=======================================================
+Books with Authors (JOIN)
+=======================================================
+{'Title': '1984', 'FirstName': 'George', 'LastName': 'Orwell'}
+{'Title': 'Good Omens', 'FirstName': 'Neil', 'LastName': 'Gaiman'}
+{'Title': 'Good Omens', 'FirstName': 'Terry', 'LastName': 'Pratchett'}
+{'Title': 'Hamlet', 'FirstName': 'William', 'LastName': 'Shakespeare'}
+{'Title': 'Misery', 'FirstName': 'Stephen', 'LastName': 'King'}
+{'Title': 'Pride and Prejudice', 'FirstName': 'Jane', 'LastName': 'Austen'}
+{'Title': 'The Promise', 'FirstName': 'Danielle', 'LastName': 'Steel'}
+{'Title': 'The Shining', 'FirstName': 'Stephen', 'LastName': 'King'}
+
+=======================================================
+Step 5 Enhancement - Complete Checkout Report
+=======================================================
+{'CheckoutID': 1, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Hamlet', 'CheckoutDate': datetime.date(2026, 10, 1), 'DueDate': datetime.date(2026, 10, 15), 'ReturnDate': datetime.date(2026, 10, 14), 'ReturnStatus': 'Returned'}
+{'CheckoutID': 2, 'CustomerName': 'Johnnie Gilman', 'BookTitle': 'The Shining', 'CheckoutDate': datetime.date(2026, 10, 5), 'DueDate': datetime.date(2026, 10, 19), 'ReturnDate': datetime.date(2026, 10, 18), 'ReturnStatus': 'Returned'}
+{'CheckoutID': 3, 'CustomerName': 'Caden Humphreys', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 4, 'CustomerName': 'James Roth', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 5, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Pride and Prejudice', 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+
+=======================================================
+Step 5 Enhancement - Outstanding Checkout Report
+=======================================================
+{'CheckoutID': 3, 'CustomerName': 'Caden Humphreys', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 10), 'DueDate': datetime.date(2026, 10, 24), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 4, 'CustomerName': 'James Roth', 'BookTitle': '1984', 'CheckoutDate': datetime.date(2026, 10, 15), 'DueDate': datetime.date(2026, 10, 29), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+{'CheckoutID': 5, 'CustomerName': 'Tristan Shelby', 'BookTitle': 'Pride and Prejudice', 'CheckoutDate': datetime.date(2026, 10, 18), 'DueDate': datetime.date(2026, 11, 1), 'ReturnDate': None, 'ReturnStatus': 'Overdue'}
+Checkout report counts, filtering, return status and sorting: PASS
+
+=======================================================
+Testing BookAuthors CREATE, UPDATE, DELETE
+=======================================================
+
+=======================================================
+BookAuthors Before Changes
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+
+CREATE: Adding BookID 5 with AuthorID 1
+Created BookAuthorID: 9
+
+=======================================================
+BookAuthors After CREATE
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+{'BookAuthorID': 9, 'BookID': 5, 'AuthorID': 1}
+
+UPDATE: Changing AuthorID from 1 to 2
+Rows updated: 1
+
+=======================================================
+BookAuthors After UPDATE
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+{'BookAuthorID': 9, 'BookID': 5, 'AuthorID': 2}
+
+DELETE: Removing the temporary relationship
+Rows deleted: 1
+
+=======================================================
+BookAuthors After DELETE
+=======================================================
+{'BookAuthorID': 1, 'BookID': 1, 'AuthorID': 1}
+{'BookAuthorID': 2, 'BookID': 2, 'AuthorID': 2}
+{'BookAuthorID': 3, 'BookID': 3, 'AuthorID': 3}
+{'BookAuthorID': 4, 'BookID': 4, 'AuthorID': 4}
+{'BookAuthorID': 5, 'BookID': 5, 'AuthorID': 5}
+{'BookAuthorID': 6, 'BookID': 6, 'AuthorID': 6}
+{'BookAuthorID': 7, 'BookID': 6, 'AuthorID': 7}
+{'BookAuthorID': 8, 'BookID': 7, 'AuthorID': 2}
+
+=======================================================
+Testing Final Database RESET
+=======================================================
+
+CREATE: Adding temporary relationship before RESET
+Temporary BookAuthorID: 10
+BookAuthors count before RESET: 9
+
+Calling RESET again...
+BookAuthors count after RESET: 8
+
+=======================================================
+Verifying Original Sample Data
+=======================================================
+Books: 7 records (expected 7) - PASS
+Authors: 7 records (expected 7) - PASS
+Customers: 5 records (expected 5) - PASS
+Copies: 5 records (expected 5) - PASS
+Checkouts: 5 records (expected 5) - PASS
+BookAuthors: 8 records (expected 8) - PASS
+RESET record-by-record comparison: PASS
+
+=======================================================
+All database operations completed successfully.
+=======================================================
+
+1. Run complete demonstration (resets sample data)
+2. Display all checkouts
+3. Display outstanding checkouts
+4. RESET database (replaces all existing project data)
+5. Exit
+Select an option: 5
+
+Database connection closed.
